@@ -25,6 +25,12 @@ export const TrakteerWidget: React.FC<TrakteerWidgetProps> = ({
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [copiedNmid, setCopiedNmid] = useState<boolean>(false);
 
+  const handleClose = () => {
+    setIsOpen(false);
+    setIsSuccess(false);
+    if (onCloseExternal) onCloseExternal();
+  };
+
   // Sync external open triggers (e.g. from footer button)
   useEffect(() => {
     if (externalOpenTrigger) {
@@ -82,13 +88,7 @@ export const TrakteerWidget: React.FC<TrakteerWidgetProps> = ({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
-
-  const handleClose = () => {
-    setIsOpen(false);
-    setIsSuccess(false);
-    if (onCloseExternal) onCloseExternal();
-  };
+  }, [isOpen, handleClose]);
 
   const handleSelectPreset = (units: number) => {
     setIsCustom(false);
